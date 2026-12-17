@@ -14,7 +14,7 @@ public class Main {
 //        postView.getById();
 //        postView.getAll();
         postView.createPost();
-        postView.updatePost();
-        postView.deleteByIdPost();
+//        postView.updatePost();
+//        postView.deleteByIdPost();
     }
 }

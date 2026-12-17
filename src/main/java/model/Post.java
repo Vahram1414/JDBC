@@ -9,6 +9,7 @@ public class Post {
     private String created;
     private String updated;
     private List<Label> labels;
+    
 
     public List<Label> getLabels() {
         return labels;

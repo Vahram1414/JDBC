@@ -18,7 +18,8 @@ public class JdbcLabelRepositoryImpl implements LabelRepository {
     private List<Label> labels = new ArrayList<>(); //заменил labelList на labels
 
     private final static String GET_LABEL_BY_ID_QUERY = "SELECT * FROM label WHERE label_id = ?";
-    private final static String GET_LABEL_ALL = "SELECT * FROM label";
+//    private final static String GET_LABEL_ALL = "SELECT * FROM label";
+    private static final String GET_LABEL_ALL = "SELECT id AS label_id, name AS label_name FROM label";
     private final static String LABEL_SAVE = "INSERT INTO label(label_id, label_name VALUES (?, ?)";
     private final static String LABEL_UPDATE = "UPDATE labelset label_name = ? where label_id = ?";
     private final static String DELETE_BY_ID = "DELETE FROM label where label_id = ?";
@@ -43,7 +44,6 @@ public class JdbcLabelRepositoryImpl implements LabelRepository {
                 Label label = new Label();
 
                 label.setId(resultSet.getInt("label_id"));
-                label.setId((resultSet.getInt("writer_id")));
                 label.setName(resultSet.getString("label_name"));
 
                 labels.add(label); //заменил labelList на labels
